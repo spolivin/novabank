@@ -26,7 +26,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   async function signOut() {
-    await supabase.auth.signOut();
+    // The default scope is "global", which would also sign out everyone else
+    // sharing the demo account.
+    await supabase.auth.signOut({ scope: "local" });
   }
 
   return (

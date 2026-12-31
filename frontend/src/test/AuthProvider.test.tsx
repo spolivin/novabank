@@ -123,7 +123,7 @@ describe("AuthProvider", () => {
     );
 
     await userEvent.click(screen.getByRole("button", { name: /sign out/i }));
-    expect(mockSignOut).toHaveBeenCalledOnce();
+    expect(mockSignOut).toHaveBeenCalledExactlyOnceWith({ scope: "local" });
   });
 
   it("unsubscribes from auth state changes on unmount", async () => {
