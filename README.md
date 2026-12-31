@@ -73,7 +73,7 @@ Run the tests with `make test` (frontend) and `make api-test` (backend).
 
 ## More detail
 
-- [Architecture](docs/architecture.md)
-- [API endpoints and rate limits](docs/api.md)
-- [Security](docs/security.md)
-- [Development: settings, testing and commands](docs/development.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [API endpoints and rate limits](docs/API.md)
+- [Security design](docs/SECURITY-DESIGN.md)
+- [Development: settings, testing and commands](docs/DEVELOPMENT.md)

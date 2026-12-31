@@ -4,7 +4,7 @@ Security is treated as a first-class concern rather than an afterthought:
 
 - **JWT verified via JWKS** — the signature is checked against Supabase's public key, not merely decoded; the audience and issuer must match this project, and `exp` and `sub` are required
 - **Backend-only writes** — browsers hold the public anon key, so write privileges on `conversations`, `transactions` and `accounts` are revoked from `anon` and `authenticated`. Only the backend (service role) writes them, which keeps the message-length cap and rate limits impossible to bypass through Supabase's REST API
-- **Rate limiting** — per-user limits on every mutating and AI endpoint (see [API surface](api.md))
+- **Rate limiting** — per-user limits on every mutating and AI endpoint (see [API surface](API.md))
 - **Spoof-resistant client IP** — the rate-limit key reads the real client IP only from trusted proxy hops (`TRUSTED_PROXY_COUNT`); a forged `X-Forwarded-For` cannot mint a fresh bucket or shift another user's
 - **Gated DB health probe** — `/health/db` can require an `X-Health-Token` secret (`HEALTH_CHECK_TOKEN`), returning `404` to anonymous callers before any database query runs
 - **Transfers applied once** — a savings transfer carries a per-request id, unique per user in the database, so a connection retry that already reached Postgres returns the current figures instead of moving the money twice
